@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pos_spreadsheet_export"
+              name="Exports tableur"
+              parent="point_of_sale.menu_point_rep"
+              action="pos_spreadsheet_export_wizard_action"
+              groups="point_of_sale.group_pos_manager"
+              sequence="90"/>
+    <menuitem id="menu_pos_spreadsheet_template"
+              name="Modèles d'export"
+              parent="point_of_sale.menu_point_rep"
+              action="pos_spreadsheet_template_action"
+              groups="point_of_sale.group_pos_manager"
+              sequence="91"/>
+</odoo>

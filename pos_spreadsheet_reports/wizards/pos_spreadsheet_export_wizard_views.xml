@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_spreadsheet_export_wizard_view_form" model="ir.ui.view">
+        <field name="name">pos.spreadsheet.export.wizard.form</field>
+        <field name="model">pos.spreadsheet.export.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="template_id" options="{'no_create': True}"/>
+                    <label for="date_from" string="Période"/>
+                    <div class="o_row">
+                        <field name="date_from"/> → <field name="date_to"/>
+                    </div>
+                </group>
+                <p class="text-muted">
+                    Pas encore de modèle, ou envie d'en créer un nouveau ? Le fichier de départ
+                    contient toutes les données de la période, une feuille d'explications et des
+                    exemples de formules : modifiez-le, puis enregistrez-le comme modèle.
+                </p>
+                <footer>
+                    <button name="action_generate" type="object" string="Générer" class="btn-primary"
+                            invisible="not template_id"/>
+                    <button name="action_download_starter" type="object" string="Télécharger un fichier de départ"
+                            class="btn-secondary"/>
+                    <button special="cancel" string="Fermer" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="pos_spreadsheet_export_wizard_action" model="ir.actions.act_window">
+        <field name="name">Exports tableur</field>
+        <field name="res_model">pos.spreadsheet.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

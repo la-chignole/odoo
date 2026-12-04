@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_spreadsheet_template_view_list" model="ir.ui.view">
+        <field name="name">pos.spreadsheet.template.list</field>
+        <field name="model">pos.spreadsheet.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="tables_used"/>
+                <button name="action_open_export_wizard" type="object" string="Générer" icon="fa-download"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="pos_spreadsheet_template_view_form" model="ir.ui.view">
+        <field name="name">pos.spreadsheet.template.form</field>
+        <field name="model">pos.spreadsheet.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_export_wizard" type="object" string="Générer un export"
+                            class="btn-primary" invisible="not id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivé" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="ex. Synthèse mensuelle"/></h1>
+                    </div>
+                    <group>
+                        <field name="xlsx_file" filename="xlsx_filename"/>
+                        <field name="xlsx_filename" invisible="1"/>
+                        <field name="tables_used"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <field name="description" placeholder="À quoi sert ce rapport, à qui l'envoyer..."/>
+                    <div class="text-muted mt-3">
+                        Pour créer un modèle : Point de vente ▸ Rapports ▸ Exports tableur ▸
+                        « Télécharger un fichier de départ », modifiez-le dans votre tableur,
+                        enregistrez-le en .xlsx et déposez-le ici. La feuille « Lisez-moi » du
+                        fichier de départ explique tout.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="pos_spreadsheet_template_action" model="ir.actions.act_window">
+        <field name="name">Modèles d'export</field>
+        <field name="res_model">pos.spreadsheet.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ajoutez un modèle d'export tableur</p>
+            <p>Un modèle est un fichier .xlsx : Odoo y écrit les ventes, paiements,
+               sessions et mouvements de caisse, vos formules font les calculs.</p>
+        </field>
+    </record>
+</odoo>
